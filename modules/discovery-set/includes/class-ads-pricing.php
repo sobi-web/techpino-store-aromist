@@ -9,7 +9,8 @@
  *   regular = Σ perfume prices + packaging fee of the volume
  *   price   = Σ perfume prices × (1 − discount) + packaging fee
  * (one discount for ready-made sets, another for customer-built sets — see ADS_Settings::discount_for())
- * both rounded to the configured step. Fixed mode uses the set's own price for the volume.
+ * both rounded to the configured step. A manual fixed price is the final price and is not
+ * discounted; when it is blank, auto pricing and the configured discount apply.
  *
  * @package AromistDiscoverySet
  */
@@ -156,8 +157,10 @@ final class ADS_Pricing {
 		if ( $product instanceof WC_Product_Discovery_Set && 'fixed' === $product->get_price_mode() ) {
 			$own = $product->get_fixed_price( $volume );
 			if ( '' !== $own ) {
-				$price = (float) $own;
-				$fixed = true;
+				$price    = max( 0.0, (float) $own );
+				$regular  = $price;
+				$discount = 0.0;
+				$fixed    = true;
 			}
 		}
 

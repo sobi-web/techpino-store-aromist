@@ -198,10 +198,10 @@ $ads_volume_row = static function ( $index, $row, $boxes, $default ) {
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><label for="ads-custom-discount"><?php esc_html_e( 'تخفیف ست‌های اختصاصی (٪)', 'aromist-discovery-set' ); ?></label></th>
+				<th scope="row"><label for="ads-custom-discount"><?php esc_html_e( 'درصد ثابت تخفیف ست‌های اختصاصی (٪)', 'aromist-discovery-set' ); ?></label></th>
 				<td>
 					<input type="text" inputmode="decimal" id="ads-custom-discount" class="small-text ads-num" name="ads[custom_discount]" value="<?php echo esc_attr( wc_format_localized_decimal( ADS_Settings::custom_discount() ) ); ?>"> ٪
-					<p class="description"><?php esc_html_e( 'از جمع قیمت ۴ عطرِ ست‌هایی که مشتری خودش می‌سازد (و ست‌های آماده‌ای که «شخصی» می‌کند) کم می‌شود.', 'aromist-discovery-set' ); ?></p>
+					<p class="description"><?php esc_html_e( 'این درصد برای همه‌ی ست‌هایی که مشتری می‌سازد و ست‌های آماده‌ای که شخصی‌سازی می‌کند ثابت است.', 'aromist-discovery-set' ); ?></p>
 				</td>
 			</tr>
 			<tr>

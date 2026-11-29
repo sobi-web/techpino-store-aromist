@@ -90,13 +90,13 @@ $ads_size    = ads_set_size();
 			<h4 class="ads-panel__title"><?php esc_html_e( 'قیمت', 'aromist-discovery-set' ); ?></h4>
 			<p class="ads-mode">
 				<label><input type="radio" name="ads_price_mode" value="auto" <?php checked( 'auto', $mode ); ?>> <?php esc_html_e( 'خودکار: جمع قیمت عطرها با «تخفیف ست‌های آماده»', 'aromist-discovery-set' ); ?></label>
-				<label><input type="radio" name="ads_price_mode" value="fixed" <?php checked( 'fixed', $mode ); ?>> <?php esc_html_e( 'قیمت ثابت برای هر حجم', 'aromist-discovery-set' ); ?></label>
+				<label><input type="radio" name="ads_price_mode" value="fixed" <?php checked( 'fixed', $mode ); ?>> <?php esc_html_e( 'قیمت دستی نهایی برای هر حجم (بدون تخفیف)', 'aromist-discovery-set' ); ?></label>
 			</p>
 			<p class="ads-panel__note">
 				<?php
 				printf(
 					/* translators: 1: discount percent, 2: settings link */
-					esc_html__( 'تخفیف فعلی ست‌های آماده: %1$s٪ — قابل تغییر در %2$s. قیمت هر عطر: اگر متغیری با همان حجم دارد قیمت همان، وگرنه قیمت هر میلِ کوچک‌ترین حجم × حجم ست.', 'aromist-discovery-set' ),
+					esc_html__( 'قیمت دستی مبلغ نهایی است و تخفیف نمی‌گیرد. اگر خالی باشد، جمع قیمت عطرها با هزینه‌ی بسته‌بندی و تخفیف فعلی ست‌های آماده (%1$s٪) محاسبه می‌شود. تغییر تخفیف: %2$s. قیمت هر عطر: اگر متغیری با همان حجم دارد قیمت همان، وگرنه قیمت هر میلِ کوچک‌ترین حجم × حجم ست.', 'aromist-discovery-set' ),
 					esc_html( ads_format_percent( ADS_Settings::discount() ) ),
 					'<a href="' . esc_url( admin_url( 'admin.php?page=ads-settings' ) ) . '">' . esc_html__( 'تنظیمات', 'aromist-discovery-set' ) . '</a>'
 				);
