@@ -287,13 +287,13 @@
 				e.preventDefault();
 			}
 			toggle();
-		} );
+		}, true );
 		head.addEventListener( 'keydown', function ( e ) {
 			if ( 'Enter' === e.key || ' ' === e.key ) {
 				e.preventDefault();
 				toggle();
 			}
-		} );
+		}, true );
 		return { section: section, toggle: toggle };
 	}
 
