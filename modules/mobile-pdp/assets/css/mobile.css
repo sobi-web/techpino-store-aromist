@@ -907,8 +907,10 @@ body.ampdp-pdp .ampdp-snapp__steps i:first-child { background: var(--ampdp-prima
 
 /* ------------------------------------------------ product page: accordions that wrap a section */
 @media (max-width: 1024px) {
-	.ampdp-acc--wrap:not(.is-open) .ampdp-acc__inner > :not(.ampdp-acc__head) { display: none !important; }
-	.ampdp-acc--wrap.is-open .ampdp-acc__inner { padding-bottom: 16px; }
+	.ampdp-acc--wrap:not(.is-open) .ampdp-acc__inner > :not(.ampdp-acc__head),
+	.ampdp-acc--wrap.ampdp-acc__inner:not(.is-open) > :not(.ampdp-acc__head) { display: none !important; }
+	.ampdp-acc--wrap.is-open .ampdp-acc__inner,
+	.ampdp-acc--wrap.is-open.ampdp-acc__inner { padding-bottom: 16px; }
 	/* Their headings were drawn with ::before; the accordion head replaces them. */
 	.ampdp-pdp .elementor-407 .elementor-element.ampdp-acc--wrap[data-id]::before { display: none !important; content: none !important; }
 	.ampdp-pdp .elementor-407 .ampdp-faq.ampdp-acc { padding: 0 16px !important; margin: 0 -16px; }

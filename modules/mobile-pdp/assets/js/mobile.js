@@ -255,41 +255,6 @@
 
 	/* ---------- accordions ---------- */
 
-	function setAccordionOpen( section, head, force ) {
-		var open = 'boolean' === typeof force ? force : ! section.classList.contains( 'is-open' );
-		section.classList.toggle( 'is-open', open );
-		head.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
-	}
-
-	function bindAccordionEvents() {
-		if ( body.classList.contains( 'ampdp-acc-events-on' ) ) {
-			return;
-		}
-		body.classList.add( 'ampdp-acc-events-on' );
-		doc.addEventListener( 'click', function ( e ) {
-			var head = e.target.closest( '.ampdp-acc__head' );
-			var section = head && head.closest( '.ampdp-acc' );
-			if ( ! section ) {
-				return;
-			}
-			if ( e.target.closest( 'a' ) ) {
-				e.preventDefault();
-			}
-			setAccordionOpen( section, head );
-		}, true );
-		doc.addEventListener( 'keydown', function ( e ) {
-			if ( 'Enter' !== e.key && ' ' !== e.key ) {
-				return;
-			}
-			var head = e.target.closest( '.ampdp-acc__head' );
-			var section = head && head.closest( '.ampdp-acc' );
-			if ( section ) {
-				e.preventDefault();
-				setAccordionOpen( section, head );
-			}
-		}, true );
-	}
-
 	function accordion( section, head, parts, title, count ) {
 		if ( ! section || ! head ) {
 			return null;
@@ -312,10 +277,23 @@
 			label.appendChild( doc.createTextNode( ' ' ) );
 			label.appendChild( text( 'span', 'ampdp-acc__cnt', fa( count ) ) );
 		}
-		bindAccordionEvents();
 		function toggle( force ) {
-			setAccordionOpen( section, head, force );
+			var open = 'boolean' === typeof force ? force : ! section.classList.contains( 'is-open' );
+			section.classList.toggle( 'is-open', open );
+			head.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
 		}
+		head.addEventListener( 'click', function ( e ) {
+			if ( e.target.closest( 'a' ) ) {
+				e.preventDefault();
+			}
+			toggle();
+		} );
+		head.addEventListener( 'keydown', function ( e ) {
+			if ( 'Enter' === e.key || ' ' === e.key ) {
+				e.preventDefault();
+				toggle();
+			}
+		} );
 		return { section: section, toggle: toggle };
 	}
 
